@@ -2,7 +2,7 @@
 
 LumaStudio is an original, fast, 100% client-side photo editor built with **Vite**, **Vanilla JavaScript (ES Modules)**, **Vanilla CSS**, and the **HTML5 Canvas 2D API**. Every edit happens privately in your browser — no backend or cloud uploads required.
 
-## Features
+## Features Download link click https://lumastudio-psi.vercel.app
 
 1. **Upload & Edit Photos**
    - Open photos via file picker, drag-and-drop, clipboard paste (`Ctrl+V`), or multi-file layer import.
