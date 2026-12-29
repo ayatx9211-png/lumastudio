@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta
+      name="description"
+      content="LumaStudio — A fast, client-side professional photo editor with layers, filters, adjustments, background removal, text, shapes, stickers, and PNG/JPG/WebP export."
+    />
+    <title>LumaStudio — Pro Photo Editor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@600;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Grotesk:wght@500;700&family=Bebas+Neue&family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230ea5e9'/%3E%3Cpath d='M9 22L15 10l4 8 2-3 3 7H9z' fill='%23fff'/%3E%3Ccircle cx='21' cy='11' r='2.5' fill='%23fff'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header id="topbar" class="topbar" aria-label="Main toolbar"></header>
+      <div id="options-bar" class="options-bar" aria-label="Active tool options"></div>
+
+      <main class="workspace" aria-label="Editor workspace">
+        <aside id="tool-rail" class="tool-rail" aria-label="Editing tools"></aside>
+
+        <section id="canvas-stage" class="canvas-stage" aria-label="Editing canvas">
+          <div id="canvas-viewport" class="canvas-viewport">
+            <div id="canvas-wrapper" class="canvas-wrapper">
+              <canvas id="main-canvas"></canvas>
+              <canvas id="overlay-canvas" class="overlay-canvas"></canvas>
+              <div id="transform-overlay" class="transform-overlay"></div>
+              <div id="crop-overlay" class="crop-overlay hidden"></div>
+              <textarea
+                id="inline-text-editor"
+                class="inline-text-editor hidden"
+                spellcheck="false"
+                aria-label="Edit text layer"
+              ></textarea>
+            </div>
+          </div>
+
+          <div id="drop-banner" class="drop-banner hidden" aria-hidden="true">
+            <div class="drop-banner-inner">
+              <span class="drop-title">Drop image to open or add as layer</span>
+              <span class="drop-sub">Supports PNG, JPG, WebP, GIF, and SVG</span>
+            </div>
+          </div>
+
+          <div id="empty-state" class="empty-state hidden">
+            <div class="empty-card">
+              <h1>LumaStudio</h1>
+              <p>Professional client-side photo editing with layers, filters, and instant background removal.</p>
+              <div class="empty-actions">
+                <button id="empty-open-btn" class="btn btn-primary" type="button">Open Photo</button>
+                <button id="empty-sample-btn" class="btn btn-secondary" type="button">Try Sample Photo</button>
+                <button id="empty-new-btn" class="btn btn-ghost" type="button">Blank Canvas</button>
+              </div>
+              <span class="empty-hint">Or drag &amp; drop an image anywhere · Everything runs privately in your browser</span>
+            </div>
+          </div>
+        </section>
+
+        <aside id="right-sidebar" class="right-sidebar" aria-label="Inspector and layers">
+          <div class="sidebar-top-pane">
+            <nav id="right-tabs" class="panel-tabs" role="tablist" aria-label="Inspector panels"></nav>
+            <div id="right-tab-content" class="panel-body"></div>
+          </div>
+          <div class="sidebar-divider" id="sidebar-divider" aria-hidden="true"></div>
+          <div class="sidebar-bottom-pane" id="layers-pane"></div>
+        </aside>
+      </main>
+
+      <footer id="status-bar" class="status-bar" aria-label="Document status"></footer>
+
+      <nav id="mobile-dock" class="mobile-dock" aria-label="Mobile quick panels"></nav>
+      <div id="mobile-drawer" class="mobile-drawer hidden" aria-label="Mobile panel drawer">
+        <div class="mobile-drawer-header">
+          <span id="mobile-drawer-title" class="mobile-drawer-title">Panel</span>
+          <button id="mobile-drawer-close" class="icon-btn" type="button" aria-label="Close panel">&times;</button>
+        </div>
+        <div id="mobile-drawer-body" class="mobile-drawer-body"></div>
+      </div>
+
+      <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+      <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+      <input id="file-input-open" type="file" accept="image/*" hidden />
+      <input id="file-input-layer" type="file" accept="image/*" multiple hidden />
+      <input id="file-input-bg" type="file" accept="image/*" hidden />
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
